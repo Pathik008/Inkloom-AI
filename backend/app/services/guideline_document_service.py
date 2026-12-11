@@ -22,6 +22,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.routes.compliance import get_extraction_semaphore
+from app.services import storage_service
 from app.models.brand import (
     BrandAuditLog,
     BrandAuditResourceType,
@@ -217,20 +218,26 @@ async def upload_guideline_document(
             detail="Extracted document contains no readable text.",
         )
 
-    # 5. Store file safely in organisation storage directory (CR-03 canonical path containment)
-    rel_path, safe_name = doc_service.store_uploaded_file(
-        organisation_id=organisation_id,
-        filename=raw_filename,
-        content=content,
-    )
-    dest_file_path = (doc_service.LOCAL_UPLOAD_ROOT / rel_path).resolve()
+    # 5. Store file safely in configured storage backend (LOCAL or R2)
+    detected_mime = extraction.metadata.get("mime_type") or "application/octet-stream"
+    try:
+        storage_backend, rel_path, safe_name = storage_service.store_file(
+            organisation_id=organisation_id,
+            filename=raw_filename,
+            content=content,
+            content_type=detected_mime,
+        )
+    except storage_service.StorageError as se:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Failed to store uploaded document.",
+        ) from se
 
     try:
         # 6. Create BrandGuidelineDocument record
         doc_id = uuid.uuid4()
         doc_title = (title or safe_name).strip()[:200]
         file_sha = hashlib.sha256(content).hexdigest()
-        detected_mime = extraction.metadata.get("mime_type") or "application/octet-stream"
 
         doc = BrandGuidelineDocument(
             id=doc_id,
@@ -240,7 +247,7 @@ async def upload_guideline_document(
             document_category=document_category,
             original_filename=raw_filename[:255],
             stored_filename=safe_name,
-            storage_backend="LOCAL",
+            storage_backend=storage_backend,
             storage_path=rel_path,
             mime_type=detected_mime,
             file_size_bytes=total_bytes,
@@ -289,11 +296,7 @@ async def upload_guideline_document(
     except Exception:
         # SEC-06: Clean up stored file if database flush or commit fails
         db.rollback()
-        try:
-            if dest_file_path.is_file():
-                dest_file_path.unlink()
-        except OSError:
-            pass
+        storage_service.delete_file(storage_backend=storage_backend, storage_path=rel_path)
         raise
 
 
@@ -378,6 +381,7 @@ def delete_guideline_document(
         for_update=True,
     )
 
+    storage_backend = doc.storage_backend
     storage_path = doc.storage_path
     doc_title = doc.title
 
@@ -412,15 +416,7 @@ def delete_guideline_document(
 
     # Only unlink physical file if no other version/document references it
     if other_refs == 0:
-        file_dest = (doc_service.LOCAL_UPLOAD_ROOT / storage_path).resolve()
-        if (
-            file_dest.is_file()
-            and file_dest.is_relative_to(doc_service.LOCAL_UPLOAD_ROOT.resolve())
-        ):
-            try:
-                file_dest.unlink()
-            except OSError:
-                pass
+        storage_service.delete_file(storage_backend=storage_backend, storage_path=storage_path)
 
 
 async def reparse_guideline_document(

@@ -72,15 +72,15 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between p-6">
-      <header className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#212121] text-[#ECECEC] flex flex-col justify-between p-4 sm:p-6 antialiased selection:bg-[#10A37F]/30">
+      <header className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#424242]/40">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400">
-            <ShieldCheck className="h-6 w-6" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#2F2F2F] border border-[#424242] text-[#10A37F] shrink-0">
+            <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <span className="font-bold text-lg text-white tracking-tight">Inkloom AI</span>
-            <p className="text-xs text-slate-400">Enterprise Brand Compliance Platform</p>
+            <span className="font-semibold text-lg text-[#ECECEC] tracking-tight">Inkloom AI</span>
+            <p className="text-xs text-[#A1A1AA]">Enterprise Brand Compliance Platform</p>
           </div>
         </div>
         <BackendStatusBadge
@@ -92,20 +92,20 @@ export const RegisterPage: React.FC = () => {
         />
       </header>
 
-      <main className="w-full max-w-lg mx-auto my-8">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 shadow-2xl space-y-6">
+      <main className="w-full max-w-lg mx-auto my-6 sm:my-8">
+        <div className="rounded-xl border border-[#424242] bg-[#2F2F2F] p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6">
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#ECECEC] tracking-tight">
               Create Account & Organisation Workspace
             </h1>
-            <p className="text-xs text-slate-400">
-              Registers your account and provisions your initial organisation with <code className="text-indigo-300">ADMIN</code> role in a single atomic transaction.
+            <p className="text-xs text-[#A1A1AA] leading-relaxed">
+              Registers your account and provisions your initial organisation with <code className="text-[#10A37F]">ADMIN</code> role in a single atomic transaction.
             </p>
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 p-3.5 text-xs text-rose-200 flex items-start gap-2.5">
-              <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 text-xs text-[#EF4444] flex items-start gap-2.5">
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -113,11 +113,11 @@ export const RegisterPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="reg-fullname" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="reg-fullname" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <UserIcon className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                  <UserIcon className="h-4 w-4 text-[#71717A] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     id="reg-fullname"
                     type="text"
@@ -125,17 +125,17 @@ export const RegisterPage: React.FC = () => {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Aarav Sharma"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-[#424242] bg-[#212121] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="reg-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="reg-email" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
                   Work Email
                 </label>
                 <div className="relative">
-                  <Mail className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                  <Mail className="h-4 w-4 text-[#71717A] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     id="reg-email"
                     type="email"
@@ -143,18 +143,18 @@ export const RegisterPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="aarav@company.com"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-[#424242] bg-[#212121] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label htmlFor="reg-org" className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label htmlFor="reg-org" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
                 Initial Organisation / Brand Workspace Name
               </label>
               <div className="relative">
-                <Building2 className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                <Building2 className="h-4 w-4 text-[#71717A] absolute left-3.5 top-3.5 sm:top-3" />
                 <input
                   id="reg-org"
                   type="text"
@@ -162,14 +162,14 @@ export const RegisterPage: React.FC = () => {
                   value={organisationName}
                   onChange={(e) => setOrganisationName(e.target.value)}
                   placeholder="Acme Consumer Brands"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#424242] bg-[#212121] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="reg-org-desc" className="block text-xs font-medium text-slate-300 mb-1.5">
-                Workspace Description <span className="text-slate-500">(Optional)</span>
+              <label htmlFor="reg-org-desc" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
+                Workspace Description <span className="text-[#71717A]">(Optional)</span>
               </label>
               <input
                 id="reg-org-desc"
@@ -177,17 +177,17 @@ export const RegisterPage: React.FC = () => {
                 value={organisationDescription}
                 onChange={(e) => setOrganisationDescription(e.target.value)}
                 placeholder="Global marketing compliance workspace"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#424242] bg-[#212121] px-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="reg-password" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="reg-password" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                  <Lock className="h-4 w-4 text-[#71717A] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     id="reg-password"
                     type="password"
@@ -195,17 +195,17 @@ export const RegisterPage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 8 chars, letter + number"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-[#424242] bg-[#212121] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="reg-confirm" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="reg-confirm" className="block text-xs font-medium text-[#ECECEC] mb-1.5">
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-slate-500 absolute left-3.5 top-3" />
+                  <Lock className="h-4 w-4 text-[#71717A] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     id="reg-confirm"
                     type="password"
@@ -213,7 +213,7 @@ export const RegisterPage: React.FC = () => {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-[#424242] bg-[#212121] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition"
                   />
                 </div>
               </div>
@@ -222,7 +222,7 @@ export const RegisterPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-500 transition disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#10A37F] hover:bg-[#0D8F70] px-4 py-2.5 min-h-[44px] text-sm font-semibold text-white shadow-sm transition disabled:opacity-50"
             >
               {submitting ? (
                 <>
@@ -238,16 +238,16 @@ export const RegisterPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-slate-800 text-center text-xs text-slate-400">
+          <div className="pt-4 border-t border-[#424242] text-center text-xs text-[#A1A1AA]">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-indigo-400 hover:text-indigo-300">
+            <Link to="/login" className="font-semibold text-[#10A37F] hover:underline">
               Sign in here
             </Link>
           </div>
         </div>
       </main>
 
-      <footer className="text-center text-xs text-slate-500">
+      <footer className="text-center text-xs text-[#71717A] pt-4 border-t border-[#424242]/40">
         Argon2id Password Hashing • Signed JWT Access Control • Multi-Tenant RBAC Isolation
       </footer>
     </div>

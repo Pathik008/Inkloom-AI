@@ -282,7 +282,7 @@ export const ApprovalsPage: React.FC = () => {
           type="button"
           onClick={() => void loadQueueData()}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#424242] bg-[#2F2F2F] hover:bg-[#424242] px-3.5 py-2 text-xs font-medium text-[#ECECEC] transition disabled:opacity-50"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#424242] bg-[#2F2F2F] hover:bg-[#424242] px-3.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-medium text-[#ECECEC] transition disabled:opacity-50 shrink-0"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Queue</span>
@@ -290,7 +290,7 @@ export const ApprovalsPage: React.FC = () => {
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
         <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-[#212121] border border-[#424242]">
           {(
             [
@@ -306,7 +306,7 @@ export const ApprovalsPage: React.FC = () => {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors ${
                 activeTab === tab.key
                   ? 'bg-[#424242] text-[#ECECEC]'
                   : 'text-[#A1A1AA] hover:text-[#ECECEC] hover:bg-[#2F2F2F]'
@@ -317,14 +317,14 @@ export const ApprovalsPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="relative min-w-[260px]">
+        <div className="relative w-full md:w-64 lg:w-72 shrink-0">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#71717A]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title, brand, or reviewer..."
-            className="w-full rounded-lg bg-[#212121] border border-[#424242] pl-9 pr-3.5 py-1.5 text-xs text-[#ECECEC] placeholder-[#71717A] focus:outline-none focus:border-[#10A37F]"
+            className="w-full rounded-lg bg-[#212121] border border-[#424242] pl-9 pr-3.5 py-2.5 sm:py-1.5 text-sm sm:text-xs text-[#ECECEC] placeholder-[#71717A] focus:outline-none focus:border-[#10A37F]"
           />
         </div>
       </div>
@@ -369,57 +369,47 @@ export const ApprovalsPage: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-[#ECECEC]">
-              <thead className="border-b border-[#424242] bg-[#212121] uppercase tracking-wider text-[10px] text-[#A1A1AA]">
-                <tr>
-                  <th className="py-3 px-4 font-semibold">Title & Revision</th>
-                  <th className="py-3 px-4 font-semibold">Brand Kit</th>
-                  <th className="py-3 px-4 font-semibold">Submitter</th>
-                  <th className="py-3 px-4 font-semibold">Compliance Score</th>
-                  <th className="py-3 px-4 font-semibold">Status</th>
-                  <th className="py-3 px-4 font-semibold">Reviewer</th>
-                  <th className="py-3 px-4 font-semibold">Submitted</th>
-                  <th className="py-3 px-4 text-right font-semibold">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#424242]/50">
-                {filteredSubmissions.map((sub) => {
-                  const statusInfo = STATUS_BADGE[sub.status] || {
-                    label: sub.status,
-                    badge: 'bg-[#212121] text-[#A1A1AA] border border-[#424242]',
-                  };
-                  const kitName = kitMap.get(sub.brand_kit_id) || 'Primary Brand Kit';
-                  const isPass = sub.result === 'PASS';
+          <>
+            {/* Mobile Card List (< md) */}
+            <div className="md:hidden divide-y divide-[#424242]">
+              {filteredSubmissions.map((sub) => {
+                const statusInfo = STATUS_BADGE[sub.status] || {
+                  label: sub.status,
+                  badge: 'bg-[#212121] text-[#A1A1AA] border border-[#424242]',
+                };
+                const kitName = kitMap.get(sub.brand_kit_id) || 'Primary Brand Kit';
+                const isPass = sub.result === 'PASS';
 
-                  return (
-                    <tr
-                      key={sub.id}
-                      className="hover:bg-[#424242]/20 transition-colors cursor-pointer"
-                      onClick={() => void openDetail(sub.id)}
-                    >
-                      <td className="py-3 px-4">
-                        <div className="font-medium text-[#ECECEC]">{sub.title}</div>
-                        <div className="text-[10px] text-[#71717A] font-mono">Rev #{sub.revision_number}</div>
-                      </td>
-                      <td className="py-3 px-4 text-[#A1A1AA]">{kitName}</td>
-                      <td className="py-3 px-4 text-[#A1A1AA]">
-                        <span className="font-medium text-[#ECECEC]">
-                          {sub.submitted_by_name || '—'}
-                        </span>
-                      </td>
-                      <td className="py-3 px-4">
+                return (
+                  <div
+                    key={sub.id}
+                    onClick={() => void openDetail(sub.id)}
+                    className="p-4 space-y-3 active:bg-[#424242]/30 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#ECECEC] break-words">{sub.title}</div>
+                        <div className="text-[11px] text-[#71717A] font-mono mt-0.5">
+                          Rev #{sub.revision_number} • {kitName}
+                        </div>
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium shrink-0 ${statusInfo.badge}`}
+                      >
+                        {statusInfo.label}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs bg-[#212121] rounded-lg border border-[#424242] p-2.5">
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider text-[#71717A] block">Score</span>
                         {sub.score !== null ? (
-                          <div className="flex items-center gap-1.5">
-                            <span
-                              className={`font-semibold ${
-                                isPass ? 'text-[#10A37F]' : 'text-[#EF4444]'
-                              }`}
-                            >
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className={`font-semibold ${isPass ? 'text-[#10A37F]' : 'text-[#EF4444]'}`}>
                               {sub.score}/100
                             </span>
                             <span
-                              className={`rounded px-1.5 py-0.2 text-[10px] font-medium border ${
+                              className={`rounded px-1 py-0.2 text-[9px] font-semibold border ${
                                 isPass
                                   ? 'bg-[#10A37F]/15 text-[#10A37F] border-[#10A37F]/30'
                                   : 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/30'
@@ -431,66 +421,167 @@ export const ApprovalsPage: React.FC = () => {
                         ) : (
                           <span className="text-[#71717A]">—</span>
                         )}
-                      </td>
-                      <td className="py-3 px-4">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${statusInfo.badge}`}
-                        >
-                          {statusInfo.label}
+                      </div>
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider text-[#71717A] block">Submitted</span>
+                        <span className="text-[#ECECEC] text-[11px] mt-0.5 block">
+                          {new Date(sub.created_at).toLocaleDateString()}
                         </span>
-                      </td>
-                      <td className="py-3 px-4 text-[#A1A1AA]">
-                        {sub.assigned_reviewer_name ? (
-                          <div className="flex items-center gap-1">
-                            <UserCheck className="h-3.5 w-3.5 text-[#10A37F]" />
-                            <span>{sub.assigned_reviewer_name}</span>
-                          </div>
-                        ) : sub.reviewed_by_name ? (
-                          <span>{sub.reviewed_by_name}</span>
-                        ) : (
-                          <span className="text-[#71717A] text-[10px]">Unassigned</span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-[#71717A] text-[11px]">
-                        {new Date(sub.created_at).toLocaleDateString()}
-                      </td>
-                      <td className="py-3 px-4 text-right">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void openDetail(sub.id);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#212121] border border-[#424242] px-2.5 py-1 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] transition"
-                        >
-                          <Eye className="h-3.5 w-3.5 text-[#10A37F]" />
-                          <span>Inspect</span>
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[10px] uppercase tracking-wider text-[#71717A] block">Submitter</span>
+                        <span className="text-[#ECECEC] text-[11px] truncate block">
+                          {sub.submitted_by_name || '—'}
+                        </span>
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[10px] uppercase tracking-wider text-[#71717A] block">Reviewer</span>
+                        <span className="text-[#A1A1AA] text-[11px] truncate block">
+                          {sub.assigned_reviewer_name || sub.reviewed_by_name || 'Unassigned'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void openDetail(sub.id);
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#212121] border border-[#424242] px-3 py-2.5 min-h-[40px] text-xs font-medium text-[#ECECEC] hover:bg-[#424242] transition"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-[#10A37F]" />
+                      <span>Inspect & Review</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table (md+) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs text-[#ECECEC]">
+                <thead className="border-b border-[#424242] bg-[#212121] uppercase tracking-wider text-[10px] text-[#A1A1AA]">
+                  <tr>
+                    <th className="py-3 px-4 font-semibold">Title & Revision</th>
+                    <th className="py-3 px-4 font-semibold">Brand Kit</th>
+                    <th className="py-3 px-4 font-semibold">Submitter</th>
+                    <th className="py-3 px-4 font-semibold">Compliance Score</th>
+                    <th className="py-3 px-4 font-semibold">Status</th>
+                    <th className="py-3 px-4 font-semibold">Reviewer</th>
+                    <th className="py-3 px-4 font-semibold">Submitted</th>
+                    <th className="py-3 px-4 text-right font-semibold">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#424242]/50">
+                  {filteredSubmissions.map((sub) => {
+                    const statusInfo = STATUS_BADGE[sub.status] || {
+                      label: sub.status,
+                      badge: 'bg-[#212121] text-[#A1A1AA] border border-[#424242]',
+                    };
+                    const kitName = kitMap.get(sub.brand_kit_id) || 'Primary Brand Kit';
+                    const isPass = sub.result === 'PASS';
+
+                    return (
+                      <tr
+                        key={sub.id}
+                        className="hover:bg-[#424242]/20 transition-colors cursor-pointer"
+                        onClick={() => void openDetail(sub.id)}
+                      >
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[#ECECEC]">{sub.title}</div>
+                          <div className="text-[10px] text-[#71717A] font-mono">Rev #{sub.revision_number}</div>
+                        </td>
+                        <td className="py-3 px-4 text-[#A1A1AA]">{kitName}</td>
+                        <td className="py-3 px-4 text-[#A1A1AA]">
+                          <span className="font-medium text-[#ECECEC]">
+                            {sub.submitted_by_name || '—'}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          {sub.score !== null ? (
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`font-semibold ${
+                                  isPass ? 'text-[#10A37F]' : 'text-[#EF4444]'
+                                }`}
+                              >
+                                {sub.score}/100
+                              </span>
+                              <span
+                                className={`rounded px-1.5 py-0.2 text-[10px] font-medium border ${
+                                  isPass
+                                    ? 'bg-[#10A37F]/15 text-[#10A37F] border-[#10A37F]/30'
+                                    : 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/30'
+                                }`}
+                              >
+                                {sub.result}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-[#71717A]">—</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${statusInfo.badge}`}
+                          >
+                            {statusInfo.label}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 text-[#A1A1AA]">
+                          {sub.assigned_reviewer_name ? (
+                            <div className="flex items-center gap-1">
+                              <UserCheck className="h-3.5 w-3.5 text-[#10A37F]" />
+                              <span>{sub.assigned_reviewer_name}</span>
+                            </div>
+                          ) : sub.reviewed_by_name ? (
+                            <span>{sub.reviewed_by_name}</span>
+                          ) : (
+                            <span className="text-[#71717A] text-[10px]">Unassigned</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-[#71717A] text-[11px]">
+                          {new Date(sub.created_at).toLocaleDateString()}
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void openDetail(sub.id);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md bg-[#212121] border border-[#424242] px-2.5 py-1 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] transition"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-[#10A37F]" />
+                            <span>Inspect</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
       {/* Review Modal / Drawer */}
       {selectedSubId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 overflow-y-auto">
-          <div className="relative w-full max-w-4xl rounded-xl border border-[#424242] bg-[#2F2F2F] shadow-xl my-8 overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 sm:p-4 overflow-y-auto">
+          <div className="relative w-full max-w-4xl rounded-xl border border-[#424242] bg-[#2F2F2F] shadow-xl my-2 sm:my-8 overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh]">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#424242] px-6 py-4 bg-[#212121]">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2F2F2F] border border-[#424242] text-[#10A37F]">
+            <div className="flex items-start sm:items-center justify-between gap-3 border-b border-[#424242] px-4 sm:px-6 py-3.5 sm:py-4 bg-[#212121]">
+              <div className="flex items-start sm:items-center gap-3 min-w-0">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2F2F2F] border border-[#424242] text-[#10A37F] shrink-0">
                   <FileText className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-semibold text-[#ECECEC]">
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-base font-semibold text-[#ECECEC] break-words">
                     {detail?.title || 'Loading submission...'}
                   </h3>
-                  <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#A1A1AA]">
                     <span>Revision #{detail?.revision_number ?? 1}</span>
                     <span>•</span>
                     <span>{detail ? kitMap.get(detail.brand_kit_id) || 'Brand Kit' : ''}</span>
@@ -509,14 +600,15 @@ export const ApprovalsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={closeDetail}
-                className="rounded-lg p-1 text-[#A1A1AA] hover:text-[#ECECEC] hover:bg-[#424242] transition"
+                aria-label="Close submission detail"
+                className="rounded-lg p-2 sm:p-1 text-[#A1A1AA] hover:text-[#ECECEC] hover:bg-[#424242] transition shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-[#2F2F2F]">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#2F2F2F]">
               {actionSuccessNotice && (
                 <div className="rounded-lg border border-[#10A37F]/30 bg-[#10A37F]/10 p-3 text-xs text-[#10A37F] flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -736,18 +828,18 @@ export const ApprovalsPage: React.FC = () => {
                     <label className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
                       Add Reviewer Note / Comment
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         value={newComment}
                         onChange={(e) => setNewComment(e.target.value)}
                         placeholder="Leave feedback or guidance for the content creator..."
-                        className="flex-1 rounded-lg bg-[#212121] border border-[#424242] px-3 py-1.5 text-xs text-[#ECECEC] placeholder-[#71717A] focus:outline-none focus:border-[#10A37F]"
+                        className="flex-1 rounded-lg bg-[#212121] border border-[#424242] px-3 py-2.5 sm:py-1.5 text-sm sm:text-xs text-[#ECECEC] placeholder-[#71717A] focus:outline-none focus:border-[#10A37F]"
                       />
                       <button
                         type="submit"
                         disabled={commentBusy || !newComment.trim()}
-                        className="rounded-lg bg-[#10A37F] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 transition-colors"
+                        className="rounded-lg bg-[#10A37F] px-4 py-2.5 sm:py-1.5 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 transition-colors shrink-0"
                       >
                         {commentBusy ? 'Posting...' : 'Post Note'}
                       </button>
@@ -758,7 +850,7 @@ export const ApprovalsPage: React.FC = () => {
             </div>
 
             {/* Modal Footer / Review Actions */}
-            <div className="border-t border-[#424242] bg-[#212121] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="border-t border-[#424242] bg-[#212121] px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
               <div className="text-xs text-[#A1A1AA]">
                 {detail?.submitted_by_user_id === user?.id ? (
                   <span className="text-[#F59E0B] font-medium flex items-center gap-1.5">
@@ -777,12 +869,12 @@ export const ApprovalsPage: React.FC = () => {
               </div>
 
               {canDecide && (
-                <div className="flex items-center gap-2">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmAction('REQUEST_CHANGES')}
                     disabled={actionBusy || detail?.submitted_by_user_id === user?.id}
-                    className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F59E0B] hover:bg-[#F59E0B]/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-2.5 sm:py-1.5 text-xs font-semibold text-[#F59E0B] hover:bg-[#F59E0B]/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Request Changes
                   </button>
@@ -790,7 +882,7 @@ export const ApprovalsPage: React.FC = () => {
                     type="button"
                     onClick={() => setConfirmAction('REJECT')}
                     disabled={actionBusy || detail?.submitted_by_user_id === user?.id}
-                    className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-1.5 text-xs font-semibold text-[#EF4444] hover:bg-[#EF4444]/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 sm:py-1.5 text-xs font-semibold text-[#EF4444] hover:bg-[#EF4444]/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Reject
                   </button>
@@ -798,7 +890,7 @@ export const ApprovalsPage: React.FC = () => {
                     type="button"
                     onClick={() => setConfirmAction('APPROVE')}
                     disabled={actionBusy || detail?.submitted_by_user_id === user?.id}
-                    className="rounded-lg bg-[#10A37F] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0D8F70] transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="rounded-lg bg-[#10A37F] px-4 py-2.5 sm:py-1.5 text-xs font-semibold text-white hover:bg-[#0D8F70] transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Approve Copy
                   </button>

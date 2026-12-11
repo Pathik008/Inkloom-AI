@@ -152,7 +152,7 @@ const MARK_COLOUR: Record<string, string> = {
 };
 
 const input =
-  'w-full rounded-lg bg-[#212121] border border-[#424242] px-3.5 py-2 text-xs text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition';
+  'w-full rounded-lg bg-[#212121] border border-[#424242] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition min-w-0';
 
 const DEMO_VIOLATION_SAMPLE =
   'Welcome to the new investment fund. We offer guaranteed returns and a 100% risk-free portfolio for all retail investors. Start investing today!';
@@ -185,7 +185,7 @@ const HighlightedText: React.FC<{ text: string; findings: ComplianceFinding[] }>
   });
   parts.push(text.slice(cursor));
   return (
-    <div className="whitespace-pre-wrap text-xs md:text-sm leading-relaxed text-[#ECECEC] font-mono bg-[#212121] p-4 rounded-xl border border-[#424242]">
+    <div className="whitespace-pre-wrap break-words text-xs md:text-sm leading-relaxed text-[#ECECEC] font-mono bg-[#212121] p-3.5 sm:p-4 rounded-xl border border-[#424242]">
       {parts}
     </div>
   );
@@ -361,16 +361,16 @@ export const ComplianceWorkbenchPage: React.FC = () => {
         </div>
 
         {/* Demo Samples for Judges & Reviewers */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => {
               setText(DEMO_VIOLATION_SAMPLE);
               setTitle('Acme Wealth Banned Phrase Demo');
               setAnalysisMode('deterministic');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#424242] bg-[#2F2F2F] px-3 py-1.5 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] transition-colors"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#424242] bg-[#2F2F2F] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] transition-colors"
           >
-            <ShieldAlert className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <ShieldAlert className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
             <span>Banned Term Sample</span>
           </button>
 
@@ -380,9 +380,9 @@ export const ComplianceWorkbenchPage: React.FC = () => {
               setTitle('Acme RAG Grounding & Unverified Guard Demo');
               setAnalysisMode('hybrid');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#10A37F]/40 bg-[#10A37F]/10 px-3 py-1.5 text-xs font-semibold text-[#10A37F] hover:bg-[#10A37F]/20 transition-colors"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#10A37F]/40 bg-[#10A37F]/10 px-3 py-2 sm:py-1.5 text-xs font-semibold text-[#10A37F] hover:bg-[#10A37F]/20 transition-colors"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
             <span>Hybrid RAG Sample</span>
           </button>
         </div>
@@ -414,14 +414,14 @@ export const ComplianceWorkbenchPage: React.FC = () => {
       )}
 
       {/* Queue Filter Bar & Submission History */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#424242] pb-3">
-        <div className="flex items-center gap-1.5">
+      <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center justify-between gap-3 border-b border-[#424242] pb-3">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs font-medium text-[#A1A1AA] uppercase tracking-wider mr-1">Queue:</span>
           {(['ALL', 'PENDING_REVIEW', 'APPROVED', 'CHANGES_REQUESTED'] as const).map((filter) => (
             <button
               key={filter}
               onClick={() => setStatusFilter(filter)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-2.5 py-1.5 sm:py-1 text-xs font-medium transition-colors ${
                 statusFilter === filter
                   ? 'bg-[#424242] text-[#ECECEC]'
                   : 'bg-[#212121] text-[#A1A1AA] hover:bg-[#2F2F2F] hover:text-[#ECECEC]'
@@ -439,11 +439,11 @@ export const ComplianceWorkbenchPage: React.FC = () => {
         </div>
 
         {/* History selector */}
-        <div className="flex items-center gap-2 min-w-[300px]">
-          <History className="h-4 w-4 text-[#71717A]" />
+        <div className="flex items-center gap-2 w-full md:w-auto md:min-w-[280px] min-w-0">
+          <History className="h-4 w-4 text-[#71717A] shrink-0" />
           <select
             id="compliance-history-select"
-            className={`${input} py-1 text-xs`}
+            className={`${input} py-2 sm:py-1 text-xs`}
             value={current?.id ?? ''}
             onChange={async (e) => {
               if (!e.target.value) return;
@@ -636,12 +636,12 @@ export const ComplianceWorkbenchPage: React.FC = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
             {canSubmit && (
               <button
                 disabled={busy || !kitId || !text.trim()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#10A37F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#10A37F] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 transition-colors"
                 onClick={handleRunAnalysis}
               >
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileCheck2 className="h-3.5 w-3.5" />}
@@ -654,7 +654,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
             {canSubmit && current && (
               <button
                 disabled={busy || !text.trim()}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#424242] bg-[#2F2F2F] px-4 py-2 text-xs font-semibold text-[#ECECEC] hover:bg-[#424242] disabled:opacity-50 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#424242] bg-[#2F2F2F] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-semibold text-[#ECECEC] hover:bg-[#424242] disabled:opacity-50 transition-colors"
                 onClick={() =>
                   call(
                     () =>
@@ -903,17 +903,17 @@ export const ComplianceWorkbenchPage: React.FC = () => {
 
           {/* Reviewer Decision Panel (Requires approval:decide permission) */}
           {canDecide && (
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3">
+            <div className="rounded-xl border border-[#424242] bg-[#212121] p-4 space-y-3">
               {current.submitted_by_user_id === user?.id && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300 flex items-center gap-2">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+                <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-3 text-xs text-[#F59E0B] flex items-center gap-2">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#F59E0B]" />
                   <span>Independent review required: You submitted this copy.</span>
                 </div>
               )}
 
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 className="text-xs font-bold text-[#ECECEC] uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-[#10A37F] shrink-0" />
                   <span>Reviewer Action Center</span>
                 </h3>
 
@@ -922,9 +922,9 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                   const eligibleReviewers = reviewers.filter((r) => r.id !== current.submitted_by_user_id);
                   if (eligibleReviewers.length === 0) return null;
                   return (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
                       <select
-                        className={`${input} py-1 text-xs`}
+                        className={`${input} py-2 sm:py-1 text-xs`}
                         value={selectedReviewerId || current.assigned_reviewer_id || ''}
                         onChange={(e) => setSelectedReviewerId(e.target.value)}
                       >
@@ -948,7 +948,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                             'Reviewer assigned successfully.',
                           )
                         }
-                        className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+                        className="rounded-lg bg-[#2F2F2F] border border-[#424242] px-3 py-2 sm:py-1.5 text-xs font-semibold text-[#ECECEC] hover:bg-[#424242] disabled:opacity-50 shrink-0"
                       >
                         Assign
                       </button>
@@ -965,7 +965,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                 onChange={(e) => setReviewerComment(e.target.value)}
               />
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5">
                 <button
                   id="btn-approve-content"
                   disabled={busy || current.submitted_by_user_id === user?.id}
@@ -979,7 +979,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                       'Content approved for publication.',
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#10A37F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#10A37F] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Approve Content</span>
@@ -998,7 +998,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                       'Revisions requested from author.',
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D97706] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F59E0B] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[#D97706] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Request Revisions</span>
@@ -1017,7 +1017,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                       'Content rejected.',
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF4444] px-4 py-2 text-xs font-semibold text-white hover:bg-[#DC2626] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#EF4444] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-semibold text-white hover:bg-[#DC2626] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <XCircle className="h-4 w-4" />
                   <span>Reject Content</span>
@@ -1036,7 +1036,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                       'Comment recorded in discussion trail.',
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#212121] border border-[#424242] px-3 py-2 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] disabled:opacity-50 transition-colors ml-auto"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2F2F2F] border border-[#424242] px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-medium text-[#ECECEC] hover:bg-[#424242] disabled:opacity-50 transition-colors sm:ml-auto"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   <span>Post Note</span>
@@ -1086,14 +1086,14 @@ export const ComplianceWorkbenchPage: React.FC = () => {
           {/* Dual Score & Telemetry Cards */}
           <div className="grid md:grid-cols-3 gap-6">
             {/* Primary Deterministic Compliance Score (Authoritative) */}
-            <div className="md:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4 shadow-xl">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
-                <div className="flex items-center gap-4">
+            <div className="md:col-span-2 rounded-xl border border-[#424242] bg-[#2F2F2F] p-4 sm:p-6 space-y-4 shadow-sm min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#424242] pb-4">
+                <div className="flex items-center gap-3 sm:gap-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold tracking-wide uppercase ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-bold tracking-wide uppercase ${
                       analysis.result === 'PASS'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        ? 'bg-[#10A37F]/15 text-[#10A37F] border border-[#10A37F]/40'
+                        : 'bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/40'
                     }`}
                   >
                     {analysis.result === 'PASS' ? (
@@ -1105,22 +1105,22 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                   </span>
 
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-4xl font-extrabold text-white tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-[#ECECEC] tracking-tight">
                       {analysis.score}
                     </span>
-                    <span className="text-sm font-semibold text-slate-400">/ 100</span>
+                    <span className="text-sm font-semibold text-[#A1A1AA]">/ 100</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-medium text-slate-400 bg-slate-800/80 rounded-lg px-3 py-1.5">
+                <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                  <span className="text-xs font-medium text-[#A1A1AA] bg-[#212121] border border-[#424242] rounded-lg px-3 py-1.5">
                     Revision {current.revision_number} · {analysis.rules_evaluated} Rules Evaluated
                   </span>
 
                   {canSubmit && fixable && (
                     <button
                       disabled={busy}
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 hover:bg-emerald-500 disabled:opacity-50 transition-all"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#10A37F] px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs sm:text-sm font-semibold text-white hover:bg-[#0D8F70] disabled:opacity-50 transition-all"
                       onClick={() =>
                         call(
                           () => applySubmissionCorrections(orgId!, current.id),
@@ -1257,11 +1257,11 @@ export const ComplianceWorkbenchPage: React.FC = () => {
               </h2>
 
               {/* Findings Filter */}
-              <div className="flex items-center gap-1 bg-[#212121] border border-[#424242] p-1 rounded-lg text-xs">
+              <div className="flex flex-wrap items-center gap-1 bg-[#212121] border border-[#424242] p-1 rounded-lg text-xs w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setFindingsFilter('ALL')}
-                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium transition-colors ${
                     findingsFilter === 'ALL'
                       ? 'bg-[#424242] text-[#ECECEC]'
                       : 'text-[#A1A1AA] hover:text-[#ECECEC]'
@@ -1272,7 +1272,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFindingsFilter('RULES')}
-                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium transition-colors ${
                     findingsFilter === 'RULES'
                       ? 'bg-[#424242] text-[#ECECEC]'
                       : 'text-[#A1A1AA] hover:text-[#ECECEC]'
@@ -1283,7 +1283,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFindingsFilter('EVIDENCE')}
-                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium transition-colors ${
                     findingsFilter === 'EVIDENCE'
                       ? 'bg-[#424242] text-[#ECECEC]'
                       : 'text-[#A1A1AA] hover:text-[#ECECEC]'
@@ -1294,7 +1294,7 @@ export const ComplianceWorkbenchPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFindingsFilter('UNVERIFIED')}
-                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium transition-colors ${
                     findingsFilter === 'UNVERIFIED'
                       ? 'bg-[#424242] text-[#ECECEC]'
                       : 'text-[#A1A1AA] hover:text-[#ECECEC]'
@@ -1455,8 +1455,8 @@ export const ComplianceWorkbenchPage: React.FC = () => {
 
           {/* Unified Diff Comparison */}
           {current.comparison && (
-            <div className="rounded-xl border border-[#424242] bg-[#2F2F2F] p-5 space-y-3.5 shadow-sm">
-              <h2 className="text-base font-semibold text-[#ECECEC] tracking-tight flex items-center justify-between">
+            <div className="rounded-xl border border-[#424242] bg-[#2F2F2F] p-4 sm:p-5 space-y-3.5 shadow-sm">
+              <h2 className="text-base font-semibold text-[#ECECEC] tracking-tight flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span>Revision Comparison (Original vs Corrected)</span>
                 <span className="text-xs text-[#A1A1AA] font-normal">
                   Score:{' '}

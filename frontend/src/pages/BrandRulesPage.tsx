@@ -51,8 +51,8 @@ const SEVERITY_BADGES: Record<string, string> = {
   INFO: 'bg-[#71717A]/20 border border-[#424242] text-[#A1A1AA]',
 };
 
-const input = 'w-full rounded-lg bg-[#212121] border border-[#424242] px-3 py-2 text-xs text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition';
-const btn = 'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold disabled:opacity-50 transition-colors';
+const input = 'w-full rounded-lg bg-[#212121] border border-[#424242] px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#ECECEC] placeholder-[#71717A] focus:border-[#10A37F] focus:outline-none transition min-w-0';
+const btn = 'inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-semibold disabled:opacity-50 transition-colors';
 
 export const BrandRulesPage: React.FC = () => {
   const { activeOrganisationId: orgId, hasPermission } = useAuth();
@@ -163,8 +163,8 @@ export const BrandRulesPage: React.FC = () => {
       )}
 
       {/* Selectors */}
-      <div className="grid md:grid-cols-3 gap-4 rounded-xl border border-[#424242] bg-[#2F2F2F] p-5 shadow-sm">
-        <label className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl border border-[#424242] bg-[#2F2F2F] p-4 sm:p-5 shadow-sm">
+        <label className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] min-w-0">
           <span>Active Brand Kit</span>
           <select
             id="brand-kit-select"
@@ -181,7 +181,7 @@ export const BrandRulesPage: React.FC = () => {
           </select>
         </label>
 
-        <label className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
+        <label className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] min-w-0">
           <span>Version Selector</span>
           <select
             id="version-select"
@@ -199,9 +199,9 @@ export const BrandRulesPage: React.FC = () => {
         </label>
 
         {canManage && (
-          <div className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
+          <div className="space-y-1.5 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] min-w-0">
             <span>Create New Brand Kit</span>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 className={input}
                 placeholder="Brand Kit name"
@@ -209,7 +209,7 @@ export const BrandRulesPage: React.FC = () => {
                 onChange={(e) => setNewKit(e.target.value)}
               />
               <button
-                className={`${btn} bg-[#10A37F] text-white shrink-0 hover:bg-[#0D8F70]`}
+                className={`${btn} bg-[#10A37F] text-white shrink-0 hover:bg-[#0D8F70] w-full sm:w-auto`}
                 disabled={newKit.trim().length < 2}
                 onClick={() =>
                   run(async () => {
@@ -240,8 +240,8 @@ export const BrandRulesPage: React.FC = () => {
       {kitId && versionId && (
         <>
           {/* Status & Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-[#2F2F2F] p-4 rounded-xl border border-[#424242]">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4 bg-[#2F2F2F] p-4 rounded-xl border border-[#424242]">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span
                 className={`inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider ${
                   version?.status === 'PUBLISHED'
@@ -256,7 +256,7 @@ export const BrandRulesPage: React.FC = () => {
                 <span>{version?.status}</span>
               </span>
 
-              <span className="text-xs text-[#A1A1AA]">
+              <span className="text-xs text-[#A1A1AA] leading-relaxed">
                 <strong className="text-[#ECECEC]">{rules.length}</strong> Rule(s) Configured
                 {pending > 0 && <span className="text-[#F59E0B] ml-2 font-medium">({pending} awaiting review)</span>}
                 <span className="text-[#424242] mx-2">·</span>
@@ -264,10 +264,10 @@ export const BrandRulesPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               {canManage && isDraft && (
                 <button
-                  className={`${btn} bg-[#10A37F] text-white hover:bg-[#0D8F70]`}
+                  className={`${btn} bg-[#10A37F] text-white hover:bg-[#0D8F70] w-full sm:w-auto`}
                   onClick={() =>
                     run(async () => {
                       await apiRequest(`${base}/${kitId}/versions/${versionId}/publish`, { method: 'POST' });
@@ -284,7 +284,7 @@ export const BrandRulesPage: React.FC = () => {
 
               {canManage && version?.status === 'PUBLISHED' && (
                 <button
-                  className={`${btn} bg-[#212121] border border-[#424242] text-[#ECECEC] hover:bg-[#424242]`}
+                  className={`${btn} bg-[#212121] border border-[#424242] text-[#ECECEC] hover:bg-[#424242] w-full sm:w-auto`}
                   onClick={() =>
                     run(async () => {
                       await apiRequest(`${base}/${kitId}/versions`, { method: 'POST', body: JSON.stringify({}) });
@@ -300,21 +300,21 @@ export const BrandRulesPage: React.FC = () => {
           </div>
 
           {/* Section Tabs */}
-          <div className="flex items-center gap-1 border-b border-[#424242] pb-2">
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#424242] pb-2">
             <button
               type="button"
               id="brand-hub-tab-rules"
               onClick={() => setActiveTab('rules')}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'rules'
                   ? 'bg-[#424242] text-[#ECECEC]'
                   : 'text-[#A1A1AA] hover:text-[#ECECEC] hover:bg-[#2F2F2F]'
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5 text-[#10A37F]" />
+              <BookOpen className="h-3.5 w-3.5 text-[#10A37F] shrink-0" />
               <span>Compliance Rules</span>
               <span
-                className={`rounded px-1.5 py-0.2 text-[10px] font-mono ${
+                className={`rounded px-1.5 py-0.5 text-[10px] font-mono ${
                   activeTab === 'rules' ? 'bg-[#212121] text-[#ECECEC]' : 'bg-[#212121] text-[#71717A]'
                 }`}
               >
@@ -326,16 +326,16 @@ export const BrandRulesPage: React.FC = () => {
               type="button"
               id="brand-hub-tab-documents"
               onClick={() => setActiveTab('documents')}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'documents'
                   ? 'bg-[#424242] text-[#ECECEC]'
                   : 'text-[#A1A1AA] hover:text-[#ECECEC] hover:bg-[#2F2F2F]'
               }`}
             >
-              <Layers className="h-3.5 w-3.5 text-[#10A37F]" />
+              <Layers className="h-3.5 w-3.5 text-[#10A37F] shrink-0" />
               <span>Guideline Documents (RAG)</span>
               <span
-                className={`rounded px-1.5 py-0.2 text-[10px] font-mono ${
+                className={`rounded px-1.5 py-0.5 text-[10px] font-mono ${
                   activeTab === 'documents' ? 'bg-[#212121] text-[#ECECEC]' : 'bg-[#212121] text-[#71717A]'
                 }`}
               >
@@ -380,9 +380,9 @@ export const BrandRulesPage: React.FC = () => {
                     }, 'Rule created successfully in PENDING_REVIEW status.');
                   }}
                 >
-                  <div className="md:col-span-2 flex items-center justify-between border-b border-[#424242] pb-2.5">
+                  <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#424242] pb-2.5">
                     <h2 className="text-xs font-semibold text-[#ECECEC] uppercase tracking-wider">Configure New Rule</h2>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() =>
@@ -434,7 +434,7 @@ export const BrandRulesPage: React.FC = () => {
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
                       <label className="text-xs font-medium text-[#A1A1AA]">Severity</label>
                       <select id="rule-severity-select" className={input} value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value })}>
@@ -522,7 +522,7 @@ export const BrandRulesPage: React.FC = () => {
 
               {/* Rules List */}
               <div className="rounded-xl border border-[#424242] bg-[#2F2F2F] divide-y divide-[#424242] shadow-sm">
-                <div className="p-3.5 bg-[#212121] rounded-t-xl font-semibold text-xs text-[#ECECEC] flex items-center justify-between">
+                <div className="p-3.5 bg-[#212121] rounded-t-xl font-semibold text-xs text-[#ECECEC] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span>Configured Rules ({rules.length})</span>
                   <span className="text-[11px] text-[#A1A1AA] font-normal">
                     {isDraft ? 'Review and approve rules to publish this version' : 'Rules are locked for this version'}

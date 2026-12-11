@@ -17,9 +17,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-300">
-        <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/80 px-6 py-4">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-400" />
+      <div className="min-h-screen flex items-center justify-center bg-[#212121] text-[#ECECEC] p-4">
+        <div className="flex items-center gap-3 rounded-xl border border-[#424242] bg-[#2F2F2F] px-5 py-4 shadow-sm">
+          <Loader2 className="h-5 w-5 animate-spin text-[#10A37F] shrink-0" />
           <span className="text-sm font-medium">Verifying authenticated session...</span>
         </div>
       </div>
@@ -32,14 +32,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (requiredPermission && !hasPermission(requiredPermission)) {
     return (
-      <div className="max-w-2xl mx-auto mt-12 rounded-2xl border border-rose-500/30 bg-rose-950/10 p-8 text-slate-200 space-y-4">
-        <div className="flex items-center gap-3 text-rose-400">
+      <div className="max-w-2xl mx-auto mt-6 sm:mt-12 rounded-xl border border-[#EF4444]/30 bg-[#2F2F2F] p-5 sm:p-8 text-[#ECECEC] space-y-4">
+        <div className="flex items-center gap-3 text-[#EF4444]">
           <ShieldAlert className="h-6 w-6 shrink-0" />
-          <h2 className="text-lg font-bold">Insufficient Role Permissions</h2>
+          <h2 className="text-base sm:text-lg font-bold">Insufficient Role Permissions</h2>
         </div>
-        <p className="text-sm text-slate-300 leading-relaxed">
-          Your active role (<span className="font-mono font-semibold text-white">{activeRole}</span>)
-          does not include the required <code className="text-rose-300">{requiredPermission}</code>{' '}
+        <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+          Your active role (<span className="font-mono font-semibold text-[#ECECEC]">{activeRole}</span>)
+          does not include the required <code className="text-[#EF4444] break-all">{requiredPermission}</code>{' '}
           permission in the selected organisation workspace.
         </p>
       </div>

@@ -583,12 +583,12 @@ export const GuidelineDocumentsManager: React.FC<GuidelineDocumentsManagerProps>
                   </div>
 
                   {/* Right: Actions */}
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                     {/* View Chunks Button */}
                     {hasChunks && (
                       <button
                         onClick={() => void handleInspectChunks(doc)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-[#212121] border border-[#424242] text-[#ECECEC] hover:bg-[#424242] transition-colors"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs font-medium bg-[#212121] border border-[#424242] text-[#ECECEC] hover:bg-[#424242] transition-colors"
                         title="Inspect generated RAG chunks"
                       >
                         <Eye className="h-3.5 w-3.5 text-[#10A37F]" />
@@ -601,7 +601,7 @@ export const GuidelineDocumentsManager: React.FC<GuidelineDocumentsManagerProps>
                       <button
                         onClick={() => void handleTriggerEmbed(doc)}
                         disabled={isOperating}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-[#10A37F]/15 border border-[#10A37F]/30 text-[#10A37F] hover:bg-[#10A37F]/25 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs font-semibold bg-[#10A37F]/15 border border-[#10A37F]/30 text-[#10A37F] hover:bg-[#10A37F]/25 transition-colors disabled:opacity-50"
                         title="Generate vector embeddings for semantic retrieval"
                       >
                         {isOperating ? (
@@ -618,7 +618,7 @@ export const GuidelineDocumentsManager: React.FC<GuidelineDocumentsManagerProps>
                       <button
                         onClick={() => void handleReparse(doc)}
                         disabled={isOperating}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-[#212121] border border-[#424242] text-[#A1A1AA] hover:bg-[#424242] hover:text-[#ECECEC] transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs font-medium bg-[#212121] border border-[#424242] text-[#A1A1AA] hover:bg-[#424242] hover:text-[#ECECEC] transition-colors disabled:opacity-50"
                         title="Reparse from stored binary on disk"
                       >
                         <RefreshCw className={`h-3 w-3 ${isOperating ? 'animate-spin' : ''}`} />
@@ -631,7 +631,7 @@ export const GuidelineDocumentsManager: React.FC<GuidelineDocumentsManagerProps>
                       <button
                         onClick={() => setDeleteConfirmDoc(doc)}
                         disabled={isOperating}
-                        className="inline-flex items-center justify-center rounded-lg p-1.5 text-[#EF4444] bg-[#EF4444]/15 border border-[#EF4444]/30 hover:bg-[#EF4444]/25 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center rounded-lg p-2 sm:p-1.5 text-[#EF4444] bg-[#EF4444]/15 border border-[#EF4444]/30 hover:bg-[#EF4444]/25 transition-colors disabled:opacity-50"
                         title="Delete document"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -682,29 +682,29 @@ export const GuidelineDocumentsManager: React.FC<GuidelineDocumentsManagerProps>
 
       {/* Inspect Chunks Modal */}
       {inspectDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-3xl max-h-[85vh] rounded-xl border border-[#424242] bg-[#2F2F2F] shadow-xl flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 sm:p-4">
+          <div className="w-full max-w-3xl max-h-[92vh] sm:max-h-[85vh] rounded-xl border border-[#424242] bg-[#2F2F2F] shadow-xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="p-4 bg-[#212121] border-b border-[#424242] flex items-center justify-between">
-              <div>
+            <div className="p-3.5 sm:p-4 bg-[#212121] border-b border-[#424242] flex items-start sm:items-center justify-between gap-2">
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[#ECECEC] flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-[#10A37F]" />
-                  <span>RAG Vector Chunks: {inspectDoc.title}</span>
+                  <Layers className="h-4 w-4 text-[#10A37F] shrink-0" />
+                  <span className="truncate">RAG Vector Chunks: {inspectDoc.title}</span>
                 </h3>
-                <p className="text-xs text-[#71717A] mt-0.5 font-mono">
+                <p className="text-xs text-[#71717A] mt-0.5 font-mono truncate">
                   {inspectDoc.original_filename} · {inspectChunks.length} sentence-aware segments
                 </p>
               </div>
               <button
                 onClick={() => setInspectDoc(null)}
-                className="text-[#A1A1AA] hover:text-[#ECECEC] p-1 rounded hover:bg-[#424242]"
+                className="text-[#A1A1AA] hover:text-[#ECECEC] p-2 sm:p-1 rounded hover:bg-[#424242] shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 overflow-y-auto space-y-3 flex-1 bg-[#2F2F2F]">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 bg-[#2F2F2F]">
               {inspectLoading && (
                 <div className="py-10 text-center space-y-2">
                   <RefreshCw className="h-5 w-5 animate-spin text-[#10A37F] mx-auto" />
