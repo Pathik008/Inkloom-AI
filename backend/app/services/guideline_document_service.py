@@ -249,6 +249,7 @@ async def upload_guideline_document(
             stored_filename=safe_name,
             storage_backend=storage_backend,
             storage_path=rel_path,
+            file_content=content if storage_backend == "DATABASE" else None,
             mime_type=detected_mime,
             file_size_bytes=total_bytes,
             file_sha256=file_sha,
@@ -449,26 +450,40 @@ async def reparse_guideline_document(
         for_update=True,
     )
 
-    file_path = (doc_service.LOCAL_UPLOAD_ROOT / doc.storage_path).resolve()
-    if not file_path.is_file() or not file_path.is_relative_to(doc_service.LOCAL_UPLOAD_ROOT.resolve()):
-        doc.parsing_status = DocumentParsingStatus.FAILED
-        doc.last_error_code = "FILE_NOT_FOUND"
-        doc.last_error_message = "Stored document binary is missing from filesystem."
-        doc.parse_attempt_count += 1
-        db.commit()
-        db.refresh(doc)
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Stored guideline document binary is missing from filesystem storage.",
-        )
+    if (doc.storage_backend or "LOCAL").strip().upper() == "DATABASE":
+        content = doc.file_content
+        if not content:
+            doc.parsing_status = DocumentParsingStatus.FAILED
+            doc.last_error_code = "FILE_NOT_FOUND"
+            doc.last_error_message = "Stored document binary is missing from database storage."
+            doc.parse_attempt_count += 1
+            db.commit()
+            db.refresh(doc)
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Stored guideline document binary is missing from database storage.",
+            )
+    else:
+        file_path = (doc_service.LOCAL_UPLOAD_ROOT / doc.storage_path).resolve()
+        if not file_path.is_file() or not file_path.is_relative_to(doc_service.LOCAL_UPLOAD_ROOT.resolve()):
+            doc.parsing_status = DocumentParsingStatus.FAILED
+            doc.last_error_code = "FILE_NOT_FOUND"
+            doc.last_error_message = "Stored document binary is missing from filesystem."
+            doc.parse_attempt_count += 1
+            db.commit()
+            db.refresh(doc)
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Stored guideline document binary is missing from filesystem storage.",
+            )
 
-    try:
-        content = file_path.read_bytes()
-    except OSError as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to read stored guideline binary: {e}",
-        )
+        try:
+            content = file_path.read_bytes()
+        except OSError as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Failed to read stored guideline binary: {e}",
+            )
 
     # Offload extraction to worker threadpool with concurrency semaphore
     semaphore = get_extraction_semaphore()

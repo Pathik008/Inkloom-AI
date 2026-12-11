@@ -471,6 +471,7 @@ def create_draft_version(
                 stored_filename=doc.stored_filename,
                 storage_backend=doc.storage_backend,
                 storage_path=doc.storage_path,
+                file_content=doc.file_content if doc.storage_backend == "DATABASE" else None,
                 mime_type=doc.mime_type,
                 file_size_bytes=doc.file_size_bytes,
                 file_sha256=doc.file_sha256,

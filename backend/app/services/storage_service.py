@@ -1,16 +1,12 @@
-"""Unified object storage service supporting LOCAL filesystem and Cloudflare R2."""
+"""Unified storage service supporting LOCAL filesystem and PostgreSQL DATABASE (BYTEA)."""
 from __future__ import annotations
 
-import logging
 import os
 import re
 import uuid
 from pathlib import Path
-from typing import Any
 
 from app.core.config import settings
-
-logger = logging.getLogger(__name__)
 
 LOCAL_UPLOAD_ROOT = Path(settings.UPLOAD_STORAGE_DIR).resolve()
 
@@ -24,25 +20,6 @@ def sanitize_filename(filename: str) -> str:
     name = os.path.basename(filename)
     safe = re.sub(r"[^\w\s.-]", "", name).strip()
     return safe or f"document_{uuid.uuid4().hex[:8]}"
-
-
-def _get_r2_client() -> Any:
-    """Create a boto3 S3 client configured for Cloudflare R2."""
-    import boto3
-    from botocore.config import Config
-
-    endpoint_url = settings.r2_resolved_endpoint_url
-    if not endpoint_url:
-        raise StorageError("R2 endpoint URL could not be resolved.")
-
-    return boto3.client(
-        "s3",
-        endpoint_url=endpoint_url,
-        aws_access_key_id=settings.R2_ACCESS_KEY_ID,
-        aws_secret_access_key=settings.R2_SECRET_ACCESS_KEY,
-        region_name="auto",
-        config=Config(signature_version="s3v4", retries={"max_attempts": 3, "mode": "standard"}),
-    )
 
 
 def store_file(
@@ -63,21 +40,13 @@ def store_file(
     relative_path = f"{organisation_id}/{stored_name}"
 
     backend = settings.STORAGE_BACKEND
-    if backend == "R2":
-        try:
-            client = _get_r2_client()
-            client.put_object(
-                Bucket=settings.R2_BUCKET_NAME,
-                Key=relative_path,
-                Body=content,
-                ContentType=content_type,
+    if backend == "DATABASE":
+        if len(content) > settings.MAX_DB_UPLOAD_SIZE_BYTES:
+            raise StorageError(
+                f"File size ({len(content)} bytes) exceeds maximum DATABASE storage limit "
+                f"({settings.MAX_DB_UPLOAD_SIZE_BYTES} bytes)."
             )
-        except StorageError:
-            raise
-        except Exception as exc:
-            logger.error("Failed to upload object '%s' to R2: %s", relative_path, exc.__class__.__name__)
-            raise StorageError("Failed to upload file to object storage.") from exc
-        return "R2", relative_path, safe_name
+        return "DATABASE", relative_path, safe_name
 
     # Default: LOCAL filesystem storage
     upload_root = LOCAL_UPLOAD_ROOT.resolve()
@@ -106,16 +75,8 @@ def store_file(
 def delete_file(*, storage_backend: str, storage_path: str) -> None:
     """Safely delete an uploaded artifact from its recorded storage backend."""
     backend = (storage_backend or "LOCAL").strip().upper()
-    if backend == "R2":
-        try:
-            client = _get_r2_client()
-            client.delete_object(Bucket=settings.R2_BUCKET_NAME, Key=storage_path)
-        except Exception as exc:
-            logger.warning(
-                "Failed to delete object '%s' from R2: %s",
-                storage_path,
-                exc.__class__.__name__,
-            )
+    if backend == "DATABASE":
+        # BYTEA content lives on the BrandGuidelineDocument row and is removed atomically with it.
         return
 
     file_dest = (LOCAL_UPLOAD_ROOT / storage_path).resolve()

@@ -78,49 +78,15 @@ class Settings(BaseSettings):
     # Storage Configuration
     STORAGE_BACKEND: str = "LOCAL"
     UPLOAD_STORAGE_DIR: str = "storage/uploads"
-    R2_ACCOUNT_ID: str | None = None
-    R2_ACCESS_KEY_ID: str | None = None
-    R2_SECRET_ACCESS_KEY: str | None = None
-    R2_BUCKET_NAME: str | None = None
-    R2_ENDPOINT_URL: str | None = None
+    MAX_DB_UPLOAD_SIZE_BYTES: int = 10 * 1024 * 1024  # 10 MB
 
     @field_validator("STORAGE_BACKEND", mode="before")
     @classmethod
     def validate_storage_backend(cls, value: str | None) -> str:
         normalized = (value or "LOCAL").strip().upper()
-        if normalized not in ("LOCAL", "R2"):
-            raise ValueError(f"Unsupported STORAGE_BACKEND '{value}'. Must be 'LOCAL' or 'R2'.")
+        if normalized not in ("LOCAL", "DATABASE"):
+            raise ValueError(f"Unsupported STORAGE_BACKEND '{value}'. Must be 'LOCAL' or 'DATABASE'.")
         return normalized
-
-    @model_validator(mode="after")
-    def validate_r2_configuration(self) -> "Settings":
-        if self.STORAGE_BACKEND == "R2":
-            missing = [
-                name
-                for name, val in (
-                    ("R2_ACCESS_KEY_ID", self.R2_ACCESS_KEY_ID),
-                    ("R2_SECRET_ACCESS_KEY", self.R2_SECRET_ACCESS_KEY),
-                    ("R2_BUCKET_NAME", self.R2_BUCKET_NAME),
-                )
-                if not val or not str(val).strip()
-            ]
-            if not (self.R2_ENDPOINT_URL and self.R2_ENDPOINT_URL.strip()) and not (
-                self.R2_ACCOUNT_ID and self.R2_ACCOUNT_ID.strip()
-            ):
-                missing.append("R2_ACCOUNT_ID or R2_ENDPOINT_URL")
-            if missing:
-                raise ValueError(
-                    f"STORAGE_BACKEND=R2 requires the following configuration: {', '.join(missing)}"
-                )
-        return self
-
-    @property
-    def r2_resolved_endpoint_url(self) -> str | None:
-        if self.R2_ENDPOINT_URL and self.R2_ENDPOINT_URL.strip():
-            return self.R2_ENDPOINT_URL.strip().rstrip("/")
-        if self.R2_ACCOUNT_ID and self.R2_ACCOUNT_ID.strip():
-            return f"https://{self.R2_ACCOUNT_ID.strip()}.r2.cloudflarestorage.com"
-        return None
 
     # Opt-in SQLite Fallback for offline development/unit-testing ONLY.
     # Defaults to False: PostgreSQL is strictly required unless explicitly enabled.
